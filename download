@@ -1,0 +1,21 @@
+# Public repository: compiled release (as a GitHub Release asset) + documentation only.
+# Never commit source code, build output or the release zip itself.
+*.py
+*.pyc
+*.pyd
+*.c
+*.h
+*.so
+*.dll
+*.exe
+*.zip
+*.cadu
+*.cs8
+*.cs16
+build/
+build_nuitka/
+dist_public/
+.venv/
+tests/
+tools/
+elektrorx/

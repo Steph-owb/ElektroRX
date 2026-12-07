@@ -1,0 +1,47 @@
+name: Problem report
+description: Reception, pointing, calibration, receiver or installation problem
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: ElektroRX version
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: receiver
+    attributes:
+      label: Receiver, driver and preamp
+      placeholder: "RTL-SDR Blog V4 / WinUSB + SAWbird+ GOES, SDRplay RSP1A / API 3.15 ..."
+    validations:
+      required: true
+  - type: input
+    id: antenna
+    attributes:
+      label: Antenna and location
+      placeholder: "0.8 m offset dish + LHCP helix, JM75FU"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, what you saw (LEDs, Es/N0, x² line, Viterbi BER, frames, SDR stream %).
+    validations:
+      required: true
+  - type: textarea
+    id: selftest
+    attributes:
+      label: Self-test output
+      description: "Output of `ElektroRX-cli --selftest`"
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Relevant part of data\elektrorx.log, and the _info.json of the session
+      render: text
