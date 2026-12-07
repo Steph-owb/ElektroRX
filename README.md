@@ -119,7 +119,9 @@ current version. Bundled third-party components keep their own licences (see
 
 Many thanks to **Antonio Pereira** for the Elektro-L3 HRIT recording (`.cadu`, scan of 25 November 2026,
 21:00 UTC) that served as the first real-data reference to validate the HRIT decoding, the wavelet decoder and the
-colour outputs, and for the **AP1** natural-colour preset.
+colour outputs, and for the **AP1** natural-colour preset. Another big thank you to **Patrick Nolle DC8PAT** For his
+support and contribution in IQ files for troubleshooting decoding issues. And of course to my friends **Mans 9H1GB 
+and Joe 9H1VW** for their encouragement in converting the **MeteorRx** to another sort of beast...
 
 Signal parameters cross-checked with the open-source SatDump project. Wavelet decoding derived from EUMETSAT
 PublicDecompWT (Apache-2.0). Magnetic declination: World Magnetic Model 2025 (NOAA / BGS).
