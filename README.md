@@ -36,6 +36,16 @@ Get the latest **`ElektroRX-x.y.z-win64.zip`** from the [**Releases**](../../rel
 published beside it), unzip it anywhere, and run **`ElektroRX.exe`**. See the
 [**User Guide**](docs/USER_GUIDE.md) — five minutes to the first picture.
 
+**Antivirus warning at installation — false positive:**
+ElektroRX is compiled to a native Windows program with Nuitka and is not code-signed (a signing certificate is costly 
+for a free amateur-radio tool). Some antivirus engines and Windows SmartScreen flag unsigned compiled programs by 
+heuristics, not because they found anything harmful. To be sure your copy is genuine, check the zip against its
+.sha256 file from the GitHub Release (PowerShell: Get-FileHash ElektroRX-2.3.1-win64.zip). If SmartScreen shows
+"Windows protected your PC", click More info → Run anyway. If your antivirus quarantines ElektroRX.exe, restore
+it and add an exception for the ElektroRX folder. ElektroRX installs nothing, needs no administrator rights 
+and connects only to fetch the satellite orbit data (TLE). Please report a false positive to your antivirus 
+vendor; it helps every user.
+
 ## What it does
 
 - **Reception:** LRIT (BPSK 294 ksym/s, from an Es/N0 of about −1 dB) and HRIT (OQPSK 1.15 Msym/s, from about
