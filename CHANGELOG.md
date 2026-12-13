@@ -1,5 +1,62 @@
 # ElektroRX — release notes
 
+## 2.3.4 — December 2026
+
+- **AP2: the AP1 natural colours for LRIT.** AP1 is tuned on HRIT's 10-bit data and gave washed-out pictures on
+  LRIT; it is now made for HRIT only, and LRIT sessions get AP2 instead — almost the same picture from 8-bit data.
+  Tuned on an Elektro-L3 HRIT / LRIT pair of 12 December 2026 (thanks to Toufik F0DEI).
+- **LRIT Blue Marble on the right colour scale:** LRIT pictures were far too bright; they now match HRIT.
+- **Coloured dashes repaired:** a frame received with errors leaves a short damaged piece of one line in one
+  channel, seen as a thin red, green or blue dash; all colour pictures are now made from repaired lines. A segment
+  missing in one channel stays black in AP1 / AP2 instead of making a coloured band. The channel pictures and the
+  recorded files keep the data as received.
+- **City lights** on the night side of Blue Marble, from NASA's Black Marble map, hidden by the clouds the satellite
+  sees (they are not observed by Elektro; the caption says so). `[bluemarble] city_lights`.
+- **Precipitation likelihood** (`precip`, HRIT): an estimate from the cloud tops, in colour over the infrared, with
+  its scale; magenta marks active storms. An estimate, not a rain measurement.
+- The **Scan** list of the main window keeps the last reception until the next one brings files (it emptied as
+  soon as a reception ended).
+- The **View** list of an LRIT scan no longer offers cloud top temperature, water vapour and precipitation: they
+  need the calibration that only HRIT carries (choosing them showed natural colour instead).
+- **No receiver connected:** the question about the USB driver (Zadig) is asked once; it came back every few
+  seconds on top of itself and could block the program.
+
+## 2.3.3 — December 2026
+
+- **Sessions named after the satellite the data come from.** The xRIT files name the satellite that sent them
+  (GOMS3 / GOMS4 / GOMS5): a session is now named after it, not only after the satellite selected in the program
+  (an Elektro-L5 burst was saved as "ELEKTRO-L3" when the program had started on L3). During reception the
+  selection — and the pointing data — follow the received satellite, and the log says so.
+- **bladeRF receivers:** bladeRF 2.0 micro xA4 / xA9 and bladeRF x40 / x115, through the `bladeRF.dll` of the
+  Nuand package or of SatDump; the FPGA image is loaded by ElektroRX when the board has none; gain in 3 dB steps,
+  bias-tee (2.0 micro), receiver profile and calibration like the other receivers.
+- *Satellite at start-up* changed in Settings (or in `elektrorx.ini`) takes effect at once; the satellite lists of
+  the main and pointing windows follow every change.
+- First start in the language of Windows (English when it is not one of the six); Qt's standard buttons and file
+  dialogs (Yes / No / Cancel…) in the interface language.
+- Closing the program always finishes the session in progress, even when `receivers.json` is locked (OneDrive,
+  antivirus); an `elektrorx.ini` saved in ANSI by Notepad keeps its accents.
+- Blue Marble: the automatic "station" view shows the whole disk when the station sees the satellite too low
+  (Europe from Elektro-L5).
+- Old sessions (`purge_days`) are also removed while the program runs (every 6 h, between windows); a warning
+  when less than 2 GB is free on the output disk.
+- The orbit data are no longer downloaded again at every Receive when one is missing (`retry_hours` is honoured).
+- Log times in UTC (like the session names and the schedule); a replayed IQ recording has its recording time in
+  `_info.json`.
+
+## 2.3.2 — December 2026
+
+- **Changing the satellite works at once.** Choosing Elektro-L3 / L5 in the main window or the pointing window did
+  nothing until the next start (azimuth, elevation and the name of the recording folder stayed on the old
+  satellite). It now moves the pointing data at once and names the next recording after the new satellite.
+- **Elektro-L4 (165.8° E)** is in the satellite list, for the stations of the Pacific, East Asia and Australia. An
+  existing `elektrorx.ini` that still has the original list (L3 + L5) gets it automatically, and its orbit data (TLE)
+  is downloaded at the first start; the TLE cache then holds the three satellites.
+- **Which satellite can I see?** The satellite list of the pointing window shows the elevation of each satellite
+  from your station (*below the horizon*, *low* under 10°) and names the best one; the guide has a coverage table.
+- **Portuguese** interface (European Portuguese), beside English, French, Italian, Spanish and German.
+- Guide: antivirus / SmartScreen false positive explained (§ 2), new troubleshooting rows.
+
 ## 2.3.1 — December 2026
 
 - **Airspy: tune on the carrier.** The Airspy has no DC spike (low-IF tuner, real ADC, digital I/Q), so it may be

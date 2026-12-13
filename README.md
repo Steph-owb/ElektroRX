@@ -1,9 +1,9 @@
 # ElektroRX
 
-**Elektro-L LRIT and HRIT receiver for Windows — version 2.3.1**
+**Elektro-L LRIT and HRIT receiver for Windows — version 2.3.4**
 
-ElektroRX receives the **LRIT** and **HRIT** weather images of the geostationary satellite **Elektro-L3**
-(14.5° W) at **1691 MHz** with a dish and an SDR, and saves them automatically, session after session. It also helps you
+ElektroRX receives the **LRIT** and **HRIT** weather images of the geostationary satellites **Elektro-L** (No.3 at
+14.5° W, No.5 at 76° E, No.4 at 165.8° E) at **1691 MHz** with a dish and an SDR, and saves them automatically, session after session. It also helps you
 **point the dish** and **calibrate your receiving line** — everything in one self-contained program: one folder,
 double-click, no install.
 
@@ -14,7 +14,7 @@ double-click, no install.
 *A real Elektro-L3 full disk decoded live by ElektroRX from an RTL-SDR (HRIT burst of 1 December 2026, scan
 11:45 UTC): natural colour, AP1 natural colour, day / night and 10.7 µm infrared in colour.*
 
-**New in 2.3.1:** an Airspy may be tuned on the carrier, the image views follow what the scan contains, `elektrorx.ini` can be edited while the program runs. **Since 2.3: cloud top temperature and water vapour** with their temperature scale, calibrated with the tables
+**New in 2.3.4:** AP2 natural colours for LRIT; LRIT Blue Marble on the right colour scale; coloured dashes from bad frames repaired; city lights on the night side of Blue Marble; precipitation likelihood (HRIT). **2.3.3:** bladeRF receivers; sessions named after the satellite the data come from; *Satellite at start-up* takes effect at once; first start in the language of Windows. **2.3.2:** satellite switching takes effect at once, Elektro-L4 in the list, the pointing window shows which satellite your station sees, Portuguese interface. **2.3.1:** an Airspy may be tuned on the carrier, the image views follow what the scan contains, `elektrorx.ini` can be edited while the program runs. **Since 2.3: cloud top temperature and water vapour** with their temperature scale, calibrated with the tables
 the satellite sends. **Since 2.2: Blue Marble** — blue seas, green vegetation and perspective views of the Earth
 from the point you choose. **Since 2.1: live HRIT**, decoded together with LRIT on the same receiver. See the
 [release notes](CHANGELOG.md).
@@ -40,7 +40,7 @@ published beside it), unzip it anywhere, and run **`ElektroRX.exe`**. See the
 ElektroRX is compiled to a native Windows program with Nuitka and is not code-signed (a signing certificate is costly 
 for a free amateur-radio tool). Some antivirus engines and Windows SmartScreen flag unsigned compiled programs by 
 heuristics, not because they found anything harmful. To be sure your copy is genuine, check the zip against its
-.sha256 file from the GitHub Release (PowerShell: Get-FileHash ElektroRX-2.3.1-win64.zip). If SmartScreen shows
+.sha256 file from the GitHub Release (PowerShell: Get-FileHash ElektroRX-x.y.z-win64.zip). If SmartScreen shows
 "Windows protected your PC", click More info → Run anyway. If your antivirus quarantines ElektroRX.exe, restore
 it and add an exception for the ElektroRX folder. ElektroRX installs nothing, needs no administrator rights 
 and connects only to fetch the satellite orbit data (TLE). Please report a false positive to your antivirus 
@@ -72,9 +72,9 @@ vendor; it helps every user.
     burst / LRIT session, for replay in ElektroRX or SatDump.
   - **Settings** — all essential settings in five tabs, no file to edit.
   - **Import of ELEKTRO TARGET settings and calibrations.**
-- Receivers: **RTL-SDR**, **SDRplay RSP** (all models), **HackRF One**, **ADALM-Pluto**, **LimeSDR Mini**,
+- Receivers: **RTL-SDR**, **SDRplay RSP** (all models), **HackRF One**, **ADALM-Pluto**, **LimeSDR Mini**, **bladeRF**,
   **Airspy** (experimental), and IQ-file replay. Each receiver keeps its own profile and calibration.
-- Interface in **English, French, Italian, Spanish and German**.
+- Interface in **English, French, Italian, Spanish, German and Portuguese**.
 
 ## Supported receivers
 
@@ -85,6 +85,7 @@ vendor; it helps every user.
 | HackRF One | Driver bundled; WinUSB driver via Zadig |
 | ADALM-Pluto | Over the network — nothing to install |
 | LimeSDR Mini 1.x / 2.0 | Uses `LimeSuite.dll` from an installed SatDump |
+| bladeRF 2.0 micro xA4 / xA9, x40 / x115 | Uses `bladeRF.dll` of the Nuand package (with its USB driver) or SatDump; FPGA image loaded by ElektroRX when the board has none |
 | Airspy R2 / Mini | **Experimental — in test, no warranty.** Uses `airspy.dll` from an installed SatDump / SDR++. Can be tuned on the carrier (*Tune on the carrier* option): it has no DC spike |
 
 **Essential:** a 0.6–1.2 m dish with an L-band feed (the larger one for HRIT), a **low-noise preamplifier mounted at the feed** (before any
@@ -95,7 +96,7 @@ User Guide.
 ## Frequently asked questions
 
 **Why is the signal not in the centre of the spectrum?** On purpose — do not "correct" it. The receiver is tuned
-250 kHz (with HRIT) or 400 kHz below 1691 MHz. Most SDRs (RTL-SDR, SDRplay, HackRF, LimeSDR, PlutoSDR) have a
+250 kHz (with HRIT) or 400 kHz below 1691 MHz. Most SDRs (RTL-SDR, SDRplay, HackRF, LimeSDR, bladeRF, PlutoSDR) have a
 spurious line — the *DC spike* — in the exact centre of their band; on the carrier it would disturb the decoding.
 The empty band on the other side of the centre is the noise reference for the band Es/N0 used to point the dish.
 The signal must sit on the dashed **LRIT · HRIT** marker, not in the middle of the window. These receivers are never
@@ -130,7 +131,9 @@ current version. Bundled third-party components keep their own licences (see
 Many thanks to **Antonio Pereira** for the Elektro-L3 HRIT recording (`.cadu`, scan of 25 November 2026,
 21:00 UTC) that served as the first real-data reference to validate the HRIT decoding, the wavelet decoder and the
 colour outputs, and for the **AP1** natural-colour preset. Another big thank you to **Patrick Nolle DC8PAT** For his
-support and contribution in IQ files for troubleshooting decoding issues. And of course to my friends **Mans 9H1GB 
+support and contribution in IQ files for troubleshooting decoding issues. Many thanks too to **Toufik F0DEI**
+for the Elektro-L3 HRIT and LRIT recordings of 12 December 2026 that set the **AP2** colours and the LRIT colour
+scale. And of course to my friends **Mans 9H1GB 
 and Joe 9H1VW** for their encouragement in converting the **MeteorRx** to another sort of beast...
 
 Signal parameters cross-checked with the open-source SatDump project. Wavelet decoding derived from EUMETSAT

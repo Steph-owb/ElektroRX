@@ -1,14 +1,27 @@
 # ElektroRX — User Guide
 
-**Version 2.3.1 · December 2026**\
+**Version 2.3.4 · December 2026**\
 **Stephan 9H2WB / F5OWB**
 
-> ElektroRX receives the **LRIT** and **HRIT** images of the Russian geostationary satellite **Elektro-L3** at
-> **1691 MHz** with a dish, a preamplifier at the antenna and an inexpensive SDR. It does three jobs in one
+> ElektroRX receives the **LRIT** and **HRIT** images of the Russian geostationary satellites **Elektro-L** (No.3
+> at 14.5° W, No.5 at 76° E, No.4 at 165.8° E) at **1691 MHz** with a dish, a preamplifier at the antenna and an inexpensive SDR. It does three jobs in one
 > program: help you **point the dish**, **calibrate** your receiving line, and **receive and save** the pictures,
 > session after session.
 >
-> **New in 2.3.1: the Airspy may be tuned on the carrier.** Why the signal is off-centre in the spectrum,
+> **New in 2.3.4:** **AP2**, the AP1 natural colours for LRIT, and an LRIT Blue Marble on the right colour scale
+> (§ 6.4, § 6.8); the small coloured dashes left by a bad frame are repaired in all colour pictures (§ 6.4);
+> **city lights** on the night side of Blue Marble (§ 6.8); **precipitation likelihood** from HRIT (§ 6.9); the
+> Scan list keeps the last reception between two windows.
+>
+> **2.3.3:** **bladeRF** receivers (2.0 micro xA4 / xA9, x40 / x115); the session is named after the
+> satellite **the data come from**, and the selection follows it (§ 6.3); *Satellite at start-up* in Settings and
+> the ini take effect at once; first start in the language of Windows; Qt's own buttons translated; old sessions
+> purged also while the program runs, with a low-disk warning; log times in UTC.
+>
+> **2.3.2:** choosing another satellite takes effect at once; **Elektro-L4** (165.8° E) is in the list; the
+> pointing window shows which satellite your station sees (§ 4.1); the interface speaks **Portuguese**.
+>
+> **Since 2.3.1: the Airspy may be tuned on the carrier.** Why the signal is off-centre in the spectrum,
 > which receivers need it and which do not (§ 4.4); the image view follows what the scan contains (§ 6.2);
 > `elektrorx.ini` can be edited while ElektroRX runs (§ 7).
 >
@@ -44,6 +57,7 @@
 | HackRF One | Supported | none (driver bundled) + WinUSB driver (Zadig) |
 | ADALM-Pluto | Supported | none (ElektroRX talks to the Pluto over its network interface) |
 | LimeSDR Mini 1.x / 2.0 | Supported | SatDump installed (ElektroRX uses its `LimeSuite.dll`) + FTDI D3XX driver |
+| bladeRF 2.0 micro xA4 / xA9, bladeRF x40 / x115 | Supported (new in 2.3.3) | Nuand bladeRF Windows package (`bladeRF.dll` + USB driver), or SatDump; the FPGA image of the board (`hostedxA4.rbf`…) if the board does not load it from its flash (§ 4.4) |
 | Airspy R2 / Mini | **Experimental — in test, no warranty** | SatDump or SDR++ installed (uses its `airspy.dll`) + WinUSB driver (Zadig) |
 | IQ file | Replay of recordings | `.wav`, `.cu8`, `.cs8`, `.cs16`, `.cf32` |
 
@@ -54,6 +68,13 @@
 3. Double-click **`ElektroRX.exe`**.
 4. If Windows SmartScreen says *"Windows protected your PC"*: *More info › Run anyway* (the program is not
    signed with a paid certificate).
+
+**Antivirus warning — false positive.** ElektroRX is compiled to a native Windows program with Nuitka and is not
+code-signed. Some antivirus engines and Windows SmartScreen flag unsigned compiled programs by heuristics, not
+because they found anything harmful. Check the zip against its `.sha256` from the GitHub Release (PowerShell:
+`Get-FileHash ElektroRX-x.y.z-win64.zip`). If your antivirus quarantines `ElektroRX.exe`, restore it and add an
+exception for the ElektroRX folder. ElektroRX installs nothing, needs no administrator rights and connects only to
+fetch the satellite orbit data (TLE). Please report the false positive to your antivirus vendor.
 
 **Coming from ELEKTRO TARGET?** Menu **Installation › Import ELEKTRO TARGET settings…**, then pick your
 `elektrotarget.ini`: your site, antenna, receiver options, pointing modes, schedule and your **calibration files**
@@ -91,6 +112,21 @@ itself when you close it.
 
 From JM75FU (Malta): Az 223.4° true, El 38.4°, 37 902 km. From Haute-Savoie: Az 207.8°, El 32.9°.
 
+**Which satellite?** Choose the one your dish can see — the commonest first-time mistake is pointing at a
+satellite below the horizon. The satellite list of the pointing window shows the **elevation of each satellite
+from your station** (*below the horizon*, *low* under 10°), and the line under it names the best one.
+
+| Satellite | Position | Coverage |
+|---|---|---|
+| Elektro-L3 | 14.5° W | Europe, Africa, the Atlantic, South America (the default) |
+| Elektro-L5 | 76° E | Asia, the Middle East, the Indian Ocean |
+| Elektro-L4 | 165.8° E | the Pacific, East Asia, Australia |
+
+From Malta: L3 at 38°, L5 at 14° (usable with a clear eastern horizon), L4 below the horizon. Below about 10° of
+elevation, buildings, trees and the longer path through the air make reception difficult. Changing the satellite
+here or in the main window moves the pointing data at once and names the next recording after it. All three use the
+same 1691 MHz LRIT / HRIT downlink; the *Next transmissions* table follows Elektro-L3's schedule.
+
 ### 4.2 Elevation with a clinometer
 
 The side view shows the angle to set:
@@ -127,7 +163,7 @@ appears on the right of the spectrum. Two reasons, as in ELEKTRO TARGET:
 
 | Receiver | DC spike in the centre | Offset |
 |---|---|---|
-| RTL-SDR, SDRplay (RSP), HackRF, LimeSDR, PlutoSDR | yes | **always**: never less than 250 kHz. A smaller `lo_offset_khz` (even typed by hand in `elektrorx.ini`) is raised to 250 kHz and the log says so |
+| RTL-SDR, SDRplay (RSP), HackRF, LimeSDR, bladeRF, PlutoSDR | yes | **always**: never less than 250 kHz. A smaller `lo_offset_khz` (even typed by hand in `elektrorx.ini`) is raised to 250 kHz and the log says so |
 | **Airspy R2 / Mini** | **no** | **optional** — tick **Tune on the carrier (no offset)** under Bias-T (shown only when the Airspy is the selected device) |
 
 **Why the Airspy is different.** The Airspy does not mix to zero frequency: its R820T2 tuner works at a low
@@ -233,10 +269,12 @@ burst in "Natural colour". The "⏺ HRIT IQ" switch is at the right of the blue 
 ### 6.1 Left panel
 
 - **Receiver:** profile (● connected, ○ not connected), **Detect**, device, **gain step**, device options
-  (SDRplay IF gain reduction and antenna port, HackRF VGA, LimeSDR input, Pluto address, Bias-T, Airspy *Tune on
+  (SDRplay IF gain reduction and antenna port, HackRF VGA, LimeSDR input, Pluto address, Bias-T (RTL-SDR, SDRplay,
+  HackRF, Airspy, bladeRF 2.0), Airspy *Tune on
   the carrier* (§ 4.4), IQ file). The line
   under the profile shows the serial number and the calibration in use.
-- **Satellite:** Elektro-L3 (14.5° W) by default (Elektro-L5 at 76° E is listed for the stations that see it); **Receive / Stop**; **Start the reception at launch**.
+- **Satellite:** Elektro-L3 (14.5° W) by default (Elektro-L4 at 165.8° E and Elektro-L5 at 76° E are listed for the stations that see them; switching satellite
+  moves the pointing data and names the next recording after it at once); **Receive / Stop**; **Start the reception at launch**.
 - **Signal validation:**
   - LEDs: *Signal* (band Es/N0, carrier line or HRIT line above the trigger), *Carrier* (LRIT x² line or HRIT x⁴
     line), *Viterbi* (lock), *Frames* (RS-correct LRIT or HRIT frames in the last seconds), *Files* (complete xRIT
@@ -282,15 +320,18 @@ of the infrared channels* is ticked.
 ### 6.3 What is saved
 
 A session folder per LRIT session and per HRIT burst, opened on the first decoded data, in
-`Documents\ElektroRX`. HRIT folders end in `_HRIT`:
+`Documents\ElektroRX`. HRIT folders end in `_HRIT`. The folder is named after the satellite **the data come from**
+(the xRIT file names carry it, e.g. `GOMS5` = Elektro-L5), not only after the one selected: if the dish is on
+Elektro-L5 while the program was started on Elektro-L3, the session is still `..._ELEKTRO-L5_...`, the log says
+*Receiving ELEKTRO-L5 while ELEKTRO-L3 was selected* and the selection (pointing data) switches to Elektro-L5:
 
 | File | Content |
 |---|---|
-| `NNNN_<date>_<time>_ELEKTRO-L3.cadu` (`..._ELEKTRO-L3_HRIT.cadu`) | All frames (1024-byte CADUs, readable by SatDump) |
+| `NNNN_<date>_<time>_ELEKTRO-Ln.cadu` (`..._ELEKTRO-Ln_HRIT.cadu`; n = 3, 4 or 5) | All frames (1024-byte CADUs, readable by SatDump) |
 | `LRIT\` or `HRIT\` | The xRIT files as transmitted |
 | `..._<scan>_chN.png` | Each channel received — LRIT: ch1, ch2, ch3 (0.6, 0.7, 0.9 µm), ch4 (3.8 µm), ch9 (10.7 µm); HRIT: ch1 to ch10; full disk 2784 × 2784 px |
 | `..._chN_inv.png` | Infrared channels (ch4 and above) inverted: white clouds |
-| `..._natural.png`, `..._daynight.png`, `..._ap1.png`, `..._ircolor.png`, `..._rgb321.png` | Colour outputs (§ 6.4, setting *Colour outputs*) |
+| `..._natural.png`, `..._daynight.png`, `..._ap1.png` (HRIT) or `..._ap2.png` (LRIT), `..._ircolor.png`, `..._rgb321.png` | Colour outputs (§ 6.4, setting *Colour outputs*) |
 | `..._bluemarble.png`, `..._bluemarble_nav.json` | Blue Marble disk and its navigation (§ 6.8) |
 | `..._bluemarble_view_<name>.png` | Blue Marble perspective views made automatically after the scan (§ 6.8) |
 | `..._cloudtop.png`, `..._watervapour.png` (+ `_nav.json`) | Cloud top temperature and water vapour with their scale (§ 6.9) |
@@ -303,7 +344,7 @@ existing file is never overwritten — a second file gets `_2`, `_3`…
 ### 6.4 Colour outputs
 
 Like most satellite receivers, ElektroRX can turn the channels into colour pictures with "recipes". They work
-on the received counts, stretched per channel (AP1: on the raw counts, as in SatDump). The broadcast carries no
+on the received counts, stretched per channel (AP1: on the raw counts, as in SatDump; AP2: on the LRIT counts brought back to the HRIT scale). The broadcast carries no
 radiometric calibration: they are pictures for the eye, not physical measurements. Set them in *Settings › Decoding & recording › Colour outputs*
 (comma-separated, any order):
 
@@ -311,19 +352,35 @@ radiometric calibration: they are pictures for the eye, not physical measurement
 |---|---|---|
 | `natural` | Natural colour: red band, green from the green-red band lifted by the near infrared (vegetation green), blue from the green-red band without it (sea and sky blue), soft gamma | 1, 2, 3 |
 | `daynight` | Natural colour where the Sun lights the Earth, inverted 10.7 µm infrared (white clouds) on the night side, blended across the terminator — the most useful picture at most hours | 1, 2, 3, 9 |
-| `ap1` | **AP1 natural colour**, contributed by Antonio Pereira from his SatDump preset: on the raw counts (0–1), R = (ch3 − 0.025) × 2.22, G = (ch2 − 0.025) × 2.35, B = (ch1 − 0.025) × 3.2, then a hue correction (red hues +60°, yellow hues −7°, 40 % overlap) — the same picture as in SatDump | 1, 2, 3 |
+| `ap1` | **AP1 natural colour** (HRIT only: tuned on the 10-bit HRIT counts; on LRIT use `ap2`), contributed by Antonio Pereira from his SatDump preset: on the raw counts (0–1), R = (ch3 − 0.025) × 2.22, G = (ch2 − 0.025) × 2.35, B = (ch1 − 0.025) × 3.2, then a hue correction (red hues +60°, yellow hues −7°, 40 % overlap) — the same picture as in SatDump | 1, 2, 3 |
+| `ap2` | **AP2 natural colour** (LRIT only, since 2.3.4; picture below): the AP1 colours from an LRIT session. LRIT's visible channels are a linear stretch of the raw counts, clipped at 255; AP2 brings them back to the HRIT scale (measured on an HRIT / LRIT pair of 12 December 2026: channel 1 = 66.5 + 1.080 × LRIT, channel 2 = 58.8 + 1.476 × LRIT, channel 3 = 59.0 + 1.649 × LRIT, within about 3 counts of 1023), then applies the AP1 recipe unchanged; the clipped clouds go to white | 1, 2, 3 |
 | `bluemarble` | **Blue Marble**: blue seas, green vegetation, ochre deserts, white clouds, infrared clouds on the night side; georeferenced, with perspective views (§ 6.8) | 1, 2, 3, 9 |
 | `cloudtop` | **Cloud top temperature**: 10.7 µm brightness temperature in °C, cold tops in colour, warm surfaces in grey, with its scale (§ 6.9) | 9 |
 | `watervapour` | **Water vapour**: 6.4 µm brightness temperature in K, moist upper air white / blue, dry air orange / brown, with its scale (§ 6.9) | 5 |
+| `precip` | **Precipitation likelihood** (HRIT, since 2.3.4): an *estimate* from the cloud tops, in colour over the grey infrared, score 0–100 with its scale; 100 = active storm (§ 6.9) | 9 (+ 4 by day) |
 | `ircolor` | 10.7 µm infrared inverted, the coldest cloud tops (highest storms) coloured blue → green → yellow → red | 9 |
 | `321`, `221`… | Plain R, G, B from three channel numbers (`221` is the usual SatDump natural colour) | as written |
 
-Default: `natural, daynight, ap1, bluemarble, cloudtop, watervapour, ircolor, 321` (an `elektrorx.ini` still holding
+Default: `natural, daynight, ap1, ap2, bluemarble, cloudtop, watervapour, precip, ircolor, 321` (`ap1` is made for HRIT, `ap2` for LRIT) (an `elektrorx.ini` still holding
 the default of 2.0, 2.1 or 2.2 gains the new outputs by itself; a list you wrote yourself is kept as it is). A recipe whose channels are missing (e.g. a lost channel) is simply
 not produced. On HRIT the other channels can be used in `RGB` triplets as well. *Day / night* decides where the Sun
 lights the Earth from the raw counts of the visible channels (2.1: the sunlit oceans are no longer greyed by the
 infrared). LRIT pictures are transmitted with 8 bits per pixel and HRIT with 10: the same recipe can look slightly
 different on the two.
+
+![AP1 on HRIT and AP2 on LRIT](ap2.jpg)
+
+*Left: AP1 of the Elektro-L3 HRIT scan of 12 December 2026, 11:45 UTC. Right: AP2 of the LRIT scan of the same day,
+12:30 UTC — the same colours from 8-bit data.*
+
+**Line repair (since 2.3.4).** A frame received with errors can leave a short damaged piece of one line in one
+channel: a ramp of a few to a few tens of pixels. In a colour picture it shows as a thin red, green or blue dash.
+Before the colour pictures are made (natural colour, day / night, AP1, AP2, infrared colour, R,G,B triplets), such
+pieces are replaced by the mean of the lines above and below — only where those two lines agree with each other,
+the damaged line departs from both, and the other visible channels do not depart there too: a bad frame damages
+one channel, while a real thin feature (a cloud edge) shows in all of them and is left alone. A segment lost or cut
+short in one channel stays black in AP1 / AP2 instead of becoming a coloured band. The channel pictures (`_chN.png`), the
+`.cadu` and the xRIT files keep the data exactly as received.
 
 ![Colour outputs of a real scan](real_composites.jpg)
 
@@ -398,8 +455,8 @@ Files, in the chosen folder:
 
 | File | Content |
 |---|---|
-| `<date>_<time>_ELEKTRO-L3_1691.000MHz_baseband_6000000Hz.cs16` | Interleaved I/Q, little-endian int16 (cs16) or int8 (cs8); the sample rate is in the name |
-| `<date>_<time>_ELEKTRO-L3_1691.000MHz_info.json` | Sample rate, centre frequency, format, device, gain, start / end UTC, samples written and lost |
+| `<date>_<time>_ELEKTRO-Ln_1691.000MHz_baseband_6000000Hz.cs16` | Interleaved I/Q, little-endian int16 (cs16) or int8 (cs8); the sample rate is in the name |
+| `<date>_<time>_ELEKTRO-Ln_1691.000MHz_info.json` | Sample rate, centre frequency, format, device, gain, start / end UTC, samples written and lost |
 
 Size guide: 6 MS/s cs16 = 24 MB/s (8.6 GB for 6 minutes); 2.4 MS/s cs8 = 4.8 MB/s (1.7 GB for 6 minutes).
 
@@ -424,13 +481,31 @@ natural-colour picture shows black seas and khaki land. Blue Marble **reconstruc
 - vegetation — bright in the near infrared — in greens; soils and deserts keep their ochres;
 - clouds — bright and grey, or cold in the infrared — in white;
 - the sun glint on the sea (found from the sun–satellite geometry) stays blue instead of turning olive;
-- on the night side, the infrared clouds on a dark blue Earth; a light blue haze near the edge of the disk;
+- on the night side, the infrared clouds on a dark blue Earth, and the **city lights** where the sky is clear
+  (see below); a light blue haze near the edge of the disk;
 - single lost lines of one channel (a bad frame: the small coloured dashes of other programs) are repaired first.
 
 These are **reconstructed colours, not true colour**: every view carries the caption *Blue Marble (reconstructed
 colours)*. Two palettes: *vivid* (default) and *soft*.
 
-**Navigation.** Every image segment carries the satellite's navigation (projection `GEOS(-14.5)`, scaling factors
+**City lights (since 2.3.4).** MSU-GS has no low-light band: Elektro does **not** see the lights of the cities.
+ElektroRX draws them from NASA's *Black Marble 2016* map (Suomi NPP VIIRS, the best cloud-free nights of 2016) on
+the night side, in warm street-light colours, and hides them with the clouds the satellite does see in the
+infrared: a cold, high cloud hides them, a lower one veils them; they come up after dusk and fade towards the edge
+of the disk. The caption then adds *city lights NASA Black Marble 2016*. `[bluemarble] city_lights = no` turns
+them off, `city_lights_level` (0.5–2) sets their brightness.
+
+![City lights on the night side](citylights.jpg)
+
+*Blue Marble view of the Elektro-L3 HRIT scan of 7 December 2026, 00:00 UTC: infrared clouds of that night, city
+lights from NASA's map.*
+
+**LRIT (since 2.3.4).** LRIT's visible channels are a stretched copy of the raw counts, clipped for the brightest
+clouds. Blue Marble brings them back to the HRIT scale with the scale measured on an HRIT / LRIT pair of
+12 December 2026 (as AP2, § 6.4), so an LRIT Blue Marble now looks like an HRIT one; 2.2 – 2.3.3 used a rough
+estimate that made LRIT pictures far too bright.
+
+**Navigation.** Every image segment carries the satellite's navigation (projection `GEOS(-14.5)` for Elektro-L3, `GEOS(76.0)` for L5, scaling factors
 and offsets of the geostationary projection). ElektroRX ties every pixel to its latitude and longitude with it —
 no fitting on the edge of the disk — and saves it beside the disk (`..._bluemarble_nav.json`), so views can be
 made later from the session folder.
@@ -467,9 +542,9 @@ A full HRIT disk takes about 5 s to colour, a 1920 × 1080 view about 1 s, both 
 In `elektrorx.ini`, section `[bluemarble]`: `palette`, `auto`, `auto_views` (comma-separated: `station`,
 `mediterranean`, `europe`, `africa`, `atlantic`, `disk`, `custom` or your preset names), the camera (`view_lat`,
 `view_lon`, `alt_km`, `tilt`, `heading`, `fov`), `max_view_angle`, `outside`, `autocrop`, `size`, `halo`,
-`repair_lines`.
+`repair_lines`, `city_lights`, `city_lights_level`.
 
-### 6.9 Cloud top temperature and water vapour
+### 6.9 Cloud top temperature, water vapour and precipitation likelihood
 
 ![Cloud top temperature](cloudtop.jpg)
 
@@ -494,6 +569,29 @@ georeferenced like Blue Marble, so the **Blue Marble › Perspective view…** w
 *Product*): the view gets the same scale band. The calibration comes with HRIT; an LRIT session gives these two
 products only if its files carry the calibration too — otherwise they are simply not made.
 
+![Precipitation likelihood](precip.jpg)
+
+*Precipitation likelihood of the Elektro-L5 HRIT scan of 9 December 2026, 12:00 UTC: two tropical cyclones over the
+Indian Ocean, their eyewalls in red.*
+
+**Precipitation likelihood (since 2.3.4)** (`precip`, HRIT). Elektro has no radar or microwave sensor: it does
+**not measure rain**. This product **estimates** where precipitation is likely from what it does measure, and its
+title says so. Over the grey infrared picture, a colour score from 0 to 100:
+
+- the colder the cloud top at 10.7 µm, the deeper the cloud and the likelier the rain: nothing above −20 °C, blue
+  for middle clouds, green to red for deep clouds down to −68 °C (as in the GOES Precipitation Index, which uses
+  −38 °C as its rain threshold);
+- **by day**, the 3.8 µm channel tells the size of the ice particles at the top: small crystals (cirrus, anvils)
+  lower the score, large ones (raining cores) raise it;
+- **magenta (100): active storm** — an overshooting top, a cloud top colder than −58 °C and at least 6.5 K colder
+  than the anvil around it, where the updraught punches into the stratosphere (heavy rain, hail, lightning likely);
+- near the edge of the disk (satellite seen lower than 20°) nothing is claimed: the long, oblique view makes every
+  top look cold.
+
+It is a picture of where to look, like the cloud top temperature it starts from: warm rain from low clouds (drizzle,
+coastal showers) has no cold top and is not shown; a thick but harmless cirrus shield can show as likely at night.
+Use radar and observations for anything that matters.
+
 ## 7. Settings (Installation › Settings…)
 
 All essential settings of `elektrorx.ini` are in five tabs; the comments and all other lines of the file are kept.
@@ -504,7 +602,7 @@ All essential settings of `elektrorx.ini` are in five tabs; the comments and all
 | Receiver | Tuning offset below LRIT (400 kHz, ±780 kHz, at least 250 kHz on receivers with a DC spike; Airspy: *Tune on the carrier* in the main window, § 4.4), ppm correction of the receiver reference (positive when signals appear too low), sample rates per device, IQ-file rate / centre / real-time replay, driver folder |
 | Satellite & schedule | Satellite at start-up, first LRIT of the day (00:42 UTC), period (3 h), duration, HRIT bursts in the schedule and their times, TLE refresh, proxy |
 | Decoding & recording | **Decode HRIT too** (on by default; off = LRIT only at the configured rate), triggers (band Es/N0, x² line, HRIT x⁴ line), AFC range, Viterbi threshold, output folder, end of session without signal, what to save, colour outputs, inverted IR, purge |
-| Interface | Language (English, Français, Italiano, Español, Deutsch — applied at the next start), window at start-up, auto-start, beeper volume |
+| Interface | Language (English, Français, Italiano, Español, Deutsch, Português — applied at the next start), window at start-up, auto-start, beeper volume |
 
 Values are checked before saving (a wrong locator or time is refused with a message).
 
@@ -538,6 +636,11 @@ recorded band; for HRIT, ±575 kHz around 1691 MHz at least).
 
 | Symptom | Cause and cure |
 |---|---|
+| Antivirus or SmartScreen blocks `ElektroRX.exe` | False positive of an unsigned compiled program: check the SHA-256, restore the file, add an exception (§ 2). |
+| Choosing L3 / L5 / L4 does nothing until a restart | 2.3.1 and older (main window, pointing window) and 2.3.2 (Settings, ini): fixed in 2.3.3. Meanwhile choose the satellite, then close and reopen ElektroRX. |
+| A session is named after another satellite than the one received | 2.3.2 and older named it after the selected satellite; since 2.3.3 the received data name it (§ 6.3). |
+| bladeRF: *its FPGA is not loaded* | Put the FPGA image of the board (`hostedxA4.rbf`, `hostedxA9.rbf`, `hostedx40.rbf`, `hostedx115.rbf`, from nuand.com/fpga_images) into `ElektroRX\drivers\bladerf`, or flash it once for autoload: `bladeRF-cli -L hostedxA4.rbf`. |
+| bladeRF: *no usable libbladeRF* / *No bladeRF found* | Install the Nuand bladeRF Windows package (library and USB driver) or SatDump; the board must not be open in another program. |
 | No receiver found | RTL-SDR / HackRF: install the WinUSB driver (menu Drivers › Install the USB driver). SDRplay: install the SDRplay API. |
 | ADC bar red / *clipped* | Lower the gain step, or the preamp gain. |
 | Carrier LED on, no Viterbi lock | Signal too weak (LRIT Es/N0 below about −1 dB, HRIT below about +2 dB): refine the pointing, the focus and the feed rotation; check the LNA power. |
@@ -565,7 +668,7 @@ The log is in `data\elektrorx.log` (menu Drivers › Open the log file). For a b
 
 | Item | Value |
 |---|---|
-| Satellite | Elektro-L3 at 14.5° W (since 26 October 2026) |
+| Satellites | Elektro-L3 at 14.5° W (since 26 October 2026), Elektro-L5 at 76° E, Elektro-L4 at 165.8° E. Elektro-L5 HRIT received from Malta at the same xx:12 slot as L3 (the 12:12 burst carries its 12:00 scan); the LRIT times of L5 / L4 are not confirmed yet |
 | Frequency | 1691.0 MHz (LRIT and HRIT time-shared); telemetry 1693.0 MHz |
 | Receiver tuning | 1690.6 MHz (LRIT − 400 kHz, § 4.4), LRIT seen at +400 kHz, noise reference at −400 kHz; with HRIT on: 1690.75 MHz (−250 kHz) at 2.4 MS/s (RTL, Lime, Pluto); Airspy optionally on 1691.0 MHz |
 | LRIT | BPSK 294 ksym/s, RRC α = 0.5 (441 kHz) |
@@ -579,7 +682,8 @@ The log is in `data\elektrorx.log` (menu Drivers › Open the log file). For a b
 
 Many thanks to **Antonio Pereira** for the Elektro-L3 HRIT recording (`.cadu`, scan of 25 November 2026,
 21:00 UTC) that was the first real-data reference for the HRIT decoding, the wavelet decoder and the colour
-outputs, and for the AP1 natural-colour preset. The live HRIT demodulator was validated on the author's RTL-SDR
+outputs, and for the AP1 natural-colour preset. Many thanks to **Toufik F0DEI** for the Elektro-L3 HRIT and LRIT
+recordings of 12 December 2026 that set the AP2 colours and the LRIT colour scale of Blue Marble. The live HRIT demodulator was validated on the author's RTL-SDR
 captures of 1 December 2026 (HRIT burst 12:12 UTC, LRIT session 12:43 UTC), from which the pictures of this guide
 come. Signal parameters cross-checked with the open-source SatDump project;
 wavelet decoding derived from EUMETSAT PublicDecompWT (Apache-2.0); magnetic declination from the World Magnetic
@@ -644,8 +748,12 @@ de bande utilisé pour le pointage. Ces récepteurs ne descendent jamais sous 25
 est alors mesuré sur les bords de la fenêtre (§ 4.4). Pendant une passe, ne regardez que les voyants **Viterbi**
 et **Frames**, et les trames bonnes / mauvaises.
 
-L'interface est disponible en français, anglais, italien, espagnol et allemand (Installation › Paramètres ›
-Interface, appliqué au prochain démarrage).
+L'interface est disponible en français, anglais, italien, espagnol, allemand et portugais (au premier démarrage, la
+langue de Windows ; ensuite Installation › Paramètres › Interface, appliqué au prochain démarrage). Choisissez le
+satellite que voit votre station (L3 à 14,5° O pour l'Europe et l'Afrique, L5 à 76° E, L4 à 165,8° E) : la fenêtre
+de pointage donne l'élévation de chacun ; si les données reçues viennent d'un autre satellite, ElektroRX le
+sélectionne et nomme la session d'après lui. Récepteurs : RTL-SDR, SDRplay, HackRF, LimeSDR, bladeRF, PlutoSDR,
+Airspy (expérimental).
 
 ---
 

@@ -65,6 +65,12 @@ replace it with a compatible version. Its source is available at the URL above.
   licence) of an SDR program the user has installed (SatDump, SDR++, PothosSDR). ElektroRX loads them if
   present but does not distribute them.
 
+## City lights map
+
+`assets/night_lights.png`: *Earth at Night (Black Marble) 2016*, grayscale, NASA Earth Observatory, from Suomi
+NPP VIIRS Day/Night Band data (https://earthobservatory.nasa.gov/features/NightLights). NASA imagery is not
+subject to copyright in the United States; credited as requested by NASA. Resampled for ElektroRX.
+
 ## Orbit data
 
 TLEs are downloaded from CelesTrak (https://celestrak.org) or SatNOGS DB (https://db.satnogs.org) when
