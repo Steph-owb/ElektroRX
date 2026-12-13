@@ -133,8 +133,10 @@ Many thanks to **Antonio Pereira** for the Elektro-L3 HRIT recording (`.cadu`, s
 colour outputs, and for the **AP1** natural-colour preset. Another big thank you to **Patrick Nolle DC8PAT** For his
 support and contribution in IQ files for troubleshooting decoding issues. Many thanks too to **Toufik F0DEI**
 for the Elektro-L3 HRIT and LRIT recordings of 12 December 2026 that set the **AP2** colours and the LRIT colour
-scale. And of course to my friends **Mans 9H1GB 
-and Joe 9H1VW** for their encouragement in converting the **MeteorRx** to another sort of beast...
+scale. **Antonio Grasso 1WM486** for his contribution to many corrections of versions and deeply estimed imputs.
+
+And of course to my friends **Mans 9H1GB and Joe 9H1VW** 
+for their encouragement in converting the **MeteorRx** to another sort of beast...
 
 Signal parameters cross-checked with the open-source SatDump project. Wavelet decoding derived from EUMETSAT
 PublicDecompWT (Apache-2.0). Magnetic declination: World Magnetic Model 2025 (NOAA / BGS).
